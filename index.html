@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DVEdVOF7s84KYwEOk5gZQDV1ytAk9s5fsjcrQkae1HQ='; style-src 'sha256-N3urJoVbZr4+mJgc0lLlWm0rVB08lJx84kyDQxSuZjg='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width">
+<title>Card Lister</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:34em;margin:12vh auto;padding:0 1em;color:#17181c}h2{font-size:1em;margin-top:3em}small{color:#555}</style>
+</head>
+<body>
+<p id="now">Nothing was connected. Close this tab and press Sign in to eBay in Card Lister again.</p>
+<h2>Privacy</h2>
+<small>This page sends the sign-in answer from eBay to the Card Lister app on your own computer. It keeps nothing, sets no cookies, counts no visits and loads nothing from other sites. The app keeps the sign-in in memory only, uses it to list the owner's own cards, and forgets it when it closes. It saves no eBay data. The page is hosted by GitHub, which may log visits to its servers.</small>
+<script>
+// Hands eBay's answer to Card Lister on this computer. The address is fixed, and only the code and the state are passed on.
+const parts = location.search.slice(1).split('&').filter((part) => /^(code|state)=[\w%.~+\/=-]{1,4000}$/.test(part));
+const has = (name) => parts.filter((part) => part.startsWith(name + '=')).length === 1;
+if (location.search) history.replaceState(null, '', location.pathname);
+if (has('code') && has('state')) {
+  document.getElementById('now').textContent = 'Going back to Card Lister. If nothing happens, start Card Lister and sign in to eBay again.';
+  location.replace('http://localhost:4141/ebay?' + parts.join('&'));
+}
+</script>
+</body>
+</html>
